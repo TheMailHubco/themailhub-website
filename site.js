@@ -47,23 +47,62 @@
     });
   }
 
+  // Send the request straight to info@themailhub.co (via FormSubmit), no email app needed
   if (form) {
+    var endpoint = 'https://formsubmit.co/ajax/info@themailhub.co';
+    var status = form.querySelector('.form-status');
+    var button = form.querySelector('button[type="submit"]');
+
+    function show(msg, kind) {
+      status.textContent = msg;
+      status.className = 'form-status ' + (kind || '');
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
+      if (!f.phone.value.trim() && !f.email.value.trim()) {
+        show('Please add a phone number or email so we can reply.', 'error');
+        return;
+      }
       var service = f.service.value;
-      var subject = 'Service request: ' + service + ' (' + f.location.value + ')';
-      var body = [
-        'Name: ' + f.name.value,
-        'Phone: ' + f.phone.value,
-        'Email: ' + f.email.value,
-        'Preferred location: ' + f.location.value,
-        'Service: ' + service,
-        '',
-        f.message.value
-      ].join('\n');
-      window.location.href = 'mailto:info@themailhub.co?subject=' +
-        encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      var data = {
+        Name: f.name.value,
+        Phone: f.phone.value,
+        email: f.email.value,
+        'Preferred location': f.location.value,
+        Service: service,
+        Message: f.message.value,
+        _subject: 'Website request: ' + service + ' (' + f.location.value + ')',
+        _template: 'table',
+        _honey: f._honey.value
+      };
+
+      button.disabled = true;
+      button.textContent = 'Sending...';
+      show('');
+
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
+        .then(function (res) {
+          if (res.ok && String(res.body.success) !== 'false') {
+            form.reset();
+            show('Thank you! Your request was sent to The Mail Hub. We\'ll get back to you soon.', 'success');
+          } else {
+            throw new Error('send failed');
+          }
+        })
+        .catch(function () {
+          show('Sorry, your request didn\'t go through. Please call Mangilao (671) 734-6245 or Tamuning (671) 649-2060.', 'error');
+        })
+        .then(function () {
+          button.disabled = false;
+          button.textContent = 'Send request';
+        });
     });
   }
 })();
