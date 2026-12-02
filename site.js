@@ -61,8 +61,11 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
-      if (!f.phone.value.trim() && !f.email.value.trim()) {
-        show('Please add a phone number or email so we can reply.', 'error');
+      // Backup check in case a browser skips the built-in required-field check
+      var missing = ['name', 'phone', 'email', 'location', 'service'].filter(function (n) { return !String(f[n].value).trim(); });
+      if (missing.length) {
+        show('Please fill in your name, phone, email, location and service.', 'error');
+        f[missing[0]].focus();
         return;
       }
       var service = f.service.value;

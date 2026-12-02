@@ -86,6 +86,9 @@ p { margin: 0 0 1em; }
 
 .form-note { font-size: .82rem; color: var(--muted); margin: .7rem 0 0; }
 .form-status { margin: .8rem 0 0; font-weight: 700; font-size: .95rem; }
+.form .req { color: #b42318; font-weight: 700; }
+.form select:invalid { color: var(--muted); }
+.form select option { color: var(--ink); }
 .form-status:empty { display: none; }
 .form-status.success { color: var(--green); }
 .form-status.error { color: #b42318; }
