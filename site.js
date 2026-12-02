@@ -85,10 +85,15 @@
       button.textContent = 'Sending...';
       show('');
 
+      // Give up after 15 seconds so the button never spins forever
+      var controller = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+
       fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data)
+        body: JSON.stringify(data),
+        signal: controller ? controller.signal : undefined
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
         .then(function (res) {
@@ -103,6 +108,7 @@
           show('Sorry, your request didn\'t go through. Please call Mangilao (671) 734-6245 or Tamuning (671) 649-2060.', 'error');
         })
         .then(function () {
+          clearTimeout(timer);
           button.disabled = false;
           button.textContent = 'Send request';
         });
