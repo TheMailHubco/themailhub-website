@@ -298,6 +298,14 @@ button.menu-btn { cursor: pointer; font-family: inherit; }
 .address-card address { font-style: normal; font-family: var(--font-head); font-size: 1.4rem; line-height: 1.5; margin: 14px 0 20px; }
 .address-card address b { color: var(--green); }
 .address-card button { cursor: pointer; font-family: inherit; }
+/* "Your Name" shows as a blank to fill in until the visitor types their name */
+.fill-name { background: #fff3c4; border: 2px dashed #e0a100; border-radius: 8px; padding: 0 .35em; color: #8a5a00; font-weight: 700; white-space: nowrap; transition: background .2s, border-color .2s; }
+.fill-name.filled { background: var(--green-tint); border-style: solid; border-color: var(--green-line); color: var(--ink); white-space: normal; }
+.fill-name.nudge { animation: nudge .5s ease 2; }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.name-fill { display: grid; gap: .35rem; margin: 0 0 16px; font-size: .86rem; font-weight: 700; max-width: 360px; }
+.name-fill input { font: inherit; font-weight: 400; font-size: 1rem; padding: .75rem .9rem; border: 2px solid #e0a100; border-radius: 10px; background: #fffdf5; }
+.name-fill input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px var(--green-tint); }
 .how { counter-reset: h; list-style: none; padding: 0; margin: 0; display: grid; gap: 22px; }
 .how li { counter-increment: h; position: relative; padding-left: 54px; }
 .how li::before {

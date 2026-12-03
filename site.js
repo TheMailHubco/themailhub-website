@@ -113,4 +113,59 @@
         });
     });
   }
+
+  // Ship to Guam: fill the visitor's name into the California address and copy the finished address
+  var nameInput = document.getElementById('ship-name');
+  var nameSlot = document.getElementById('addr-name');
+  var copyBtn = document.getElementById('copy-addr');
+  if (nameInput && nameSlot && copyBtn) {
+    var copyLabel = copyBtn.querySelector('span');
+    var clearTimer = null;
+    var currentName = function () { return nameInput.value.replace(/\s+/g, ' ').trim(); };
+    var showName = function () {
+      var n = currentName();
+      nameSlot.textContent = n || 'Your Name';
+      nameSlot.classList.toggle('filled', !!n);
+    };
+    // The name is never sent or saved: it only lives on this page, and is wiped after copying or leaving
+    var clearName = function () {
+      clearTimeout(clearTimer);
+      nameInput.value = '';
+      showName();
+      copyLabel.textContent = ' Copy address';
+    };
+    clearName();
+    window.addEventListener('pagehide', clearName);
+    window.addEventListener('pageshow', clearName);
+
+    nameInput.addEventListener('input', function () {
+      clearTimeout(clearTimer);
+      showName();
+      copyLabel.textContent = ' Copy address';
+    });
+
+    copyBtn.addEventListener('click', function () {
+      var n = currentName();
+      if (!n) {
+        // Point them at the blank instead of copying an address without their name
+        nameSlot.classList.remove('nudge');
+        void nameSlot.offsetWidth;
+        nameSlot.classList.add('nudge');
+        nameInput.focus();
+        copyLabel.textContent = ' Add your name first';
+        return;
+      }
+      var text = '3K Logistics - ' + n + '\n332 Hindry Avenue, Ste B\nInglewood, CA 90301';
+      var done = function () {
+        copyLabel.textContent = ' Copied!';
+        nameInput.blur();
+        clearTimer = setTimeout(clearName, 3000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { copyLabel.textContent = ' Select and copy the address above'; });
+      } else {
+        copyLabel.textContent = ' Select and copy the address above';
+      }
+    });
+  }
 })();

@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261203e" />
+  <link rel="stylesheet" href="styles.css?v=20261203g" />
 </head>
 <body>
 
@@ -77,11 +77,15 @@
     <div class="address-card">
       <span class="eyebrow">Your California shipping address</span>
       <address id="addr">
-        <b>3K Logistics</b> – Your Name<br />
+        <b>3K Logistics</b> – <span class="fill-name" id="addr-name">Your Name</span><br />
         332 Hindry Avenue, Ste B<br />
         Inglewood, CA 90301
       </address>
-      <button class="btn btn-primary" type="button" onclick="navigator.clipboard.writeText('3K Logistics - Your Name\n332 Hindry Avenue, Ste B\nInglewood, CA 90301'); this.lastChild.textContent=' Copied!';"><svg width="16" height="16"><use href="#i-copy"/></svg><span> Copy address</span></button>
+      <label class="name-fill">
+        <span>Type your name to fill it in</span>
+        <input type="text" id="ship-name" placeholder="Your full name" autocomplete="off" spellcheck="false" maxlength="60" />
+      </label>
+      <button class="btn btn-primary" type="button" id="copy-addr"><svg width="16" height="16"><use href="#i-copy"/></svg><span> Copy address</span></button>
     </div>
 
     <div>
@@ -230,6 +234,6 @@
   </div>
 </footer>
 
-<script src="site.js?v=20261203e" defer></script>
+<script src="site.js?v=20261203g" defer></script>
 </body>
 </html>
