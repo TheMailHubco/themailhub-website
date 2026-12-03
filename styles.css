@@ -141,8 +141,7 @@ button.menu-btn { cursor: pointer; font-family: inherit; }
 .family .wrap { display: flex; align-items: center; justify-content: center; gap: 48px; padding: 26px 0; flex-wrap: wrap; }
 .family small { color: var(--muted); font-weight: 600; letter-spacing: .06em; text-transform: uppercase; font-size: .75rem; }
 .family img { height: 48px; width: auto; }
-.wordmark-3k { font-family: var(--font-head); font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; color: var(--green-ink); }
-.wordmark-3k em { font-style: normal; color: var(--green); }
+.family img[src*="3k-logo"] { height: 62px; }
 
 /* Services grid */
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -198,7 +197,8 @@ button.menu-btn { cursor: pointer; font-family: inherit; }
 .step h3 { color: #fff; }
 .step p { color: #c3d8c6; font-size: .95rem; margin: 0; }
 .by-3k { display: inline-flex; align-items: center; gap: .6rem; background: rgba(255,255,255,.08); border-radius: 999px; padding: .35rem .9rem .35rem .4rem; margin-bottom: 18px; font-size: .88rem; }
-.by-3k .mark { background: #fff; color: var(--green-deep); font-family: var(--font-head); font-weight: 800; border-radius: 999px; padding: .1rem .6rem; }
+.by-3k .mark { background: #fff; border-radius: 999px; padding: .3rem .8rem; display: inline-flex; align-items: center; }
+.by-3k .mark img { height: 36px; width: auto; display: block; }
 
 .guam-band .checks li { color: #c3d8c6; }
 .guam-band .checks li::before { background-color: #3f9a3c; }
@@ -256,6 +256,7 @@ button.menu-btn { cursor: pointer; font-family: inherit; }
 .footer .logos { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
 .footer .logos span { background: #fff; border-radius: 12px; padding: 10px 14px; display: inline-flex; align-items: center; }
 .footer .logos img { height: 34px; width: auto; }
+.footer .logos img[src*="3k-logo"] { height: 42px; margin: -4px 0; }
 .footer .legal { border-top: 1px solid rgba(255,255,255,.1); margin-top: 40px; padding-top: 22px; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: .82rem; color: #8fa395; }
 
 /* Passport page */
@@ -291,8 +292,8 @@ button.menu-btn { cursor: pointer; font-family: inherit; }
 }
 .page-hero.green .lead { color: #c3d8c6; }
 .page-hero.green .crumbs { color: #a9c4ad; }
-.chip-3k { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 14px; padding: 8px 14px 8px 8px; font-weight: 600; font-size: .88rem; margin-bottom: 22px; }
-.chip-3k .mark { background: var(--green-deep); color: #fff; font-family: var(--font-head); font-weight: 800; border-radius: 10px; padding: .3rem .6rem; }
+.chip-3k { display: inline-flex; align-items: center; gap: 12px; background: #fff; color: var(--ink); border-radius: 14px; padding: 10px 16px; font-weight: 600; font-size: .88rem; margin-bottom: 22px; }
+.chip-3k img { height: 48px; width: auto; display: block; }
 .address-card { background: #fff; border: 2px dashed var(--green-line); border-radius: 20px; padding: 30px; }
 .address-card address { font-style: normal; font-family: var(--font-head); font-size: 1.4rem; line-height: 1.5; margin: 14px 0 20px; }
 .address-card address b { color: var(--green); }
