@@ -19,7 +19,7 @@
     });
   }
 
-  // Contact form: open the visitor's email app with the request filled in
+  // Contact form
   var form = document.getElementById('contact-form');
 
   // Preselect a service when linked with ?service=... (e.g. from the Ship to Guam page)
@@ -47,9 +47,11 @@
     });
   }
 
-  // Send the request straight to info@themailhub.co (via FormSubmit), no email app needed
+  // Send the request straight to info@themailhub.co through The Mail Hub's own Google account
+  // (Google Apps Script "The Mail Hub website form"), no email app needed
   if (form) {
-    var endpoint = 'https://formsubmit.co/ajax/info@themailhub.co';
+    var endpoint = 'https://script.google.com/macros/s/AKfycbxoDgfdYK0w0W7cmOIPsfUhi5SOpyaRcJRdYTSjmedyxD9f1pAqDeQuVYJqVzTUZ_wUKg/exec';
+    var loadedAt = Date.now();
     var status = form.querySelector('.form-status');
     var button = form.querySelector('button[type="submit"]');
 
@@ -68,36 +70,33 @@
         f[missing[0]].focus();
         return;
       }
-      var service = f.service.value;
-      var data = {
-        Name: f.name.value,
-        Phone: f.phone.value,
-        email: f.email.value,
-        'Preferred location': f.location.value,
-        Service: service,
-        Message: f.message.value,
-        _subject: 'Website request: ' + service + ' (' + f.location.value + ')',
-        _template: 'table',
-        _honey: f._honey.value
-      };
+      // Sent as plain form fields so the browser can post straight to Google without an extra check request
+      var data = new URLSearchParams();
+      data.append('name', f.name.value);
+      data.append('phone', f.phone.value);
+      data.append('email', f.email.value);
+      data.append('location', f.location.value);
+      data.append('service', f.service.value);
+      data.append('message', f.message.value);
+      data.append('_honey', f._honey.value);
+      data.append('_t', String(Date.now() - loadedAt));
 
       button.disabled = true;
       button.textContent = 'Sending...';
       show('');
 
-      // Give up after 15 seconds so the button never spins forever
+      // Give up after 20 seconds so the button never spins forever
       var controller = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+      var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
 
       fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(data),
+        body: data,
         signal: controller ? controller.signal : undefined
       })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
         .then(function (res) {
-          if (res.ok && String(res.body.success) !== 'false') {
+          if (res.ok && res.body.success === true) {
             form.reset();
             show('Thank you! Your request was sent to The Mail Hub. We\'ll get back to you soon.', 'success');
           } else {
