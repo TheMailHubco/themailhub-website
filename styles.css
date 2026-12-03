@@ -82,7 +82,7 @@ p { margin: 0 0 1em; }
 .aprc-card ul { list-style: none; padding: 0; margin: 0; }
 .aprc-card li { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-top: 1px solid rgba(255,255,255,.14); font-size: .95rem; }
 .aprc-card li span { color: #d7d9f0; text-align: right; }
-.aprc-card a { color: #fff; font-weight: 700; text-decoration: none; }
+.aprc-card a { color: #fff; font-weight: 700; text-decoration: none; white-space: nowrap; }
 
 .form-note { font-size: .82rem; color: var(--muted); margin: .7rem 0 0; }
 .form-status { margin: .8rem 0 0; font-weight: 700; font-size: .95rem; }
