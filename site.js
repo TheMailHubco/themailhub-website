@@ -1,4 +1,4 @@
-// The Mail Hub — small site behaviors (mobile menu + contact form)
+// The Mail Hub — small site behaviors (mobile menu, map links, contact form)
 
 (function () {
   // Mobile menu toggle
@@ -39,6 +39,57 @@
     }
   }
 
+  // Addresses open in a maps app. Computers get Google Maps in a new tab (the link itself).
+  // Phones get a choice: Apple Maps or Google Maps on iPhone and iPad,
+  // Google Maps or another maps app on Android (Apple Maps isn't available there).
+  var places = {
+    // ll is where each shop's Google Maps listing sits, so every app drops the pin in the same spot
+    mangilao: { label: 'The Mail Hub Mangilao', address: '551 Route 10, Apt 101, Mangilao, GU 96913', ll: '13.4390583,144.7968519' },
+    tamuning: { label: 'The Mail Hub Tamuning', address: '285 Farenholt Ave, Ste 303, Tamuning, GU 96913', ll: '13.4987417,144.7763979' }
+  };
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  // iPads report themselves as a Mac, so a Mac with a touch screen counts as an iPad
+  var isIOS = !isAndroid && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  var mapLinks = document.querySelectorAll('a.map-link[data-place]');
+  if (mapLinks.length && (isIOS || isAndroid) && window.HTMLDialogElement) {
+    var sheet = document.createElement('dialog');
+    sheet.className = 'map-sheet';
+    sheet.setAttribute('aria-labelledby', 'map-sheet-title');
+    sheet.innerHTML = '<div class="map-sheet-panel"><p class="map-sheet-title" id="map-sheet-title">Open in maps</p>' +
+      '<p class="map-sheet-addr"></p><div class="map-sheet-opts"></div>' +
+      '<button type="button" class="map-sheet-cancel">Cancel</button></div>';
+    document.body.appendChild(sheet);
+    var sheetAddr = sheet.querySelector('.map-sheet-addr');
+    var sheetOpts = sheet.querySelector('.map-sheet-opts');
+    var closeSheet = function () { if (sheet.open) sheet.close(); };
+    sheet.querySelector('.map-sheet-cancel').addEventListener('click', closeSheet);
+    // A tap on the dimmed area outside the panel closes it
+    sheet.addEventListener('click', function (e) { if (e.target === sheet) closeSheet(); });
+    var mapOption = function (text, href) {
+      var a = document.createElement('a');
+      a.className = 'map-sheet-opt';
+      a.href = href;
+      a.textContent = text;
+      a.addEventListener('click', function () { setTimeout(closeSheet, 400); });
+      return a;
+    };
+    mapLinks.forEach(function (link) {
+      var place = places[link.getAttribute('data-place')];
+      if (!place) return;
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        var name = encodeURIComponent(place.label);
+        sheetOpts.textContent = '';
+        if (isIOS) sheetOpts.appendChild(mapOption('Apple Maps', 'https://maps.apple.com/?ll=' + place.ll + '&q=' + name));
+        sheetOpts.appendChild(mapOption('Google Maps', link.href));
+        if (isAndroid) sheetOpts.appendChild(mapOption('Other maps app', 'geo:' + place.ll + '?q=' + place.ll + '(' + name + ')'));
+        sheetAddr.textContent = place.address;
+        sheet.showModal();
+      });
+    });
+  }
+
   // Make sure links like index.html#contact land on that section once the page has loaded
   if (window.location.hash.length > 1) {
     window.addEventListener('load', function () {
@@ -64,20 +115,23 @@
       e.preventDefault();
       var f = form.elements;
       // Backup check in case a browser skips the built-in required-field check
-      var missing = ['name', 'phone', 'email', 'location', 'service'].filter(function (n) { return !String(f[n].value).trim(); });
+      var missing = ['first_name', 'last_name', 'phone', 'email', 'location', 'service'].filter(function (n) { return !String(f[n].value).trim(); });
       if (missing.length) {
-        show('Please fill in your name, phone, email, location and service.', 'error');
+        show('Please fill in your first and last name, phone, email, location and service.', 'error');
         f[missing[0]].focus();
         return;
       }
       // Sent as plain form fields so the browser can post straight to Google without an extra check request
       var data = new URLSearchParams();
-      data.append('name', f.name.value);
+      data.append('first_name', f.first_name.value.trim());
+      data.append('last_name', f.last_name.value.trim());
+      data.append('name', (f.first_name.value.trim() + ' ' + f.last_name.value.trim()).trim());
       data.append('phone', f.phone.value);
       data.append('email', f.email.value);
       data.append('location', f.location.value);
       data.append('service', f.service.value);
       data.append('message', f.message.value);
+      data.append('promos', f.promos.checked ? 'yes' : 'no');
       data.append('_honey', f._honey.value);
       data.append('_t', String(Date.now() - loadedAt));
 
