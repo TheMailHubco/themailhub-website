@@ -161,11 +161,48 @@
         nameInput.blur();
         clearTimer = setTimeout(clearName, 3000);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done, function () { copyLabel.textContent = ' Select and copy the address above'; });
-      } else {
+      // Last resort: highlight the address so it can be copied by hand (long-press on phones)
+      var failed = function () {
         copyLabel.textContent = ' Select and copy the address above';
+        var addr = document.getElementById('addr');
+        if (addr && window.getSelection && document.createRange) {
+          var range = document.createRange();
+          range.selectNodeContents(addr);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+      };
+      // Copy with the older method first: it runs right inside the tap, so it also works in
+      // in-app browsers (Instagram, Facebook) that block the newer clipboard permission
+      if (legacyCopy(text)) {
+        done();
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, failed);
+      } else {
+        failed();
       }
     });
+  }
+
+  // Copies text through a hidden text box; returns true if the browser confirmed the copy
+  function legacyCopy(text) {
+    var box = document.createElement('textarea');
+    box.value = text;
+    box.setAttribute('readonly', '');
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px';
+    document.body.appendChild(box);
+    var ok = false;
+    try {
+      box.focus();
+      box.select();
+      box.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(box);
+    return ok;
   }
 })();
