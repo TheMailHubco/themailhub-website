@@ -314,6 +314,27 @@ button.menu-btn { cursor: pointer; font-family: inherit; }
 .prose a { color: var(--green); }
 .prose .updated { color: var(--muted); font-size: .9rem; }
 
+/* Reviews */
+.hero-facts a { color: inherit; text-decoration: none; }
+.hero-facts a:hover strong { color: var(--green); }
+.hero-facts .star, .stars { color: #f2a900; }
+.reviews-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; max-width: none; }
+.reviews-head .lead { margin: .4rem 0 0; }
+.rating-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+.rating-pill { display: inline-flex; align-items: center; gap: .4rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; text-decoration: none; color: var(--muted); font-size: .92rem; transition: border-color .15s ease; }
+.rating-pill b { color: var(--ink); }
+.rating-pill:hover { border-color: var(--green); }
+.review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.review { margin: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column; gap: 14px; }
+.review .stars { font-size: 1.05rem; letter-spacing: 2px; }
+.review blockquote { margin: 0; flex: 1; line-height: 1.6; }
+.review figcaption { color: var(--muted); font-size: .88rem; }
+.review figcaption b { display: block; color: var(--ink); font-family: var(--font-head); font-size: 1rem; }
+.review-note { margin: 26px 0 0; color: var(--muted); }
+.review-note a { color: var(--green); font-weight: 700; }
+@media (max-width: 980px) { .review-grid { grid-template-columns: 1fr; max-width: 40rem; } }
+@media (max-width: 620px) { .hero-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem 1.5rem; } }
+
 /* Ship to Guam page */
 .page-hero.green { background: var(--green-deep); }
 .page-hero.green::after {
