@@ -307,6 +307,13 @@ button.menu-btn { cursor: pointer; font-family: inherit; }
 .disclaimer { font-size: .85rem; color: var(--muted); border-left: 3px solid var(--aprc-red); padding-left: 14px; }
 
 
+/* Text pages (privacy policy) */
+.prose { max-width: 46rem; }
+.prose h2 { font-size: 1.35rem; margin: 2.2rem 0 .6rem; }
+.prose ul { padding-left: 1.2rem; margin: 0 0 1em; display: grid; gap: .35rem; }
+.prose a { color: var(--green); }
+.prose .updated { color: var(--muted); font-size: .9rem; }
+
 /* Ship to Guam page */
 .page-hero.green { background: var(--green-deep); }
 .page-hero.green::after {
