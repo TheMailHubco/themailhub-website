@@ -1,6 +1,26 @@
 // The Mail Hub — small site behaviors (mobile menu, map links, contact form)
 
 (function () {
+  // Tell Google Ads that a useful step happened, so we can see which ads bring customers.
+  // Only the step itself is sent, never a name, message or anything typed on the page.
+  var conversions = {
+    form: 'AW-18623961259/6VkKCKL4rtcdEKuxzLBF',
+    phone: 'AW-18623961259/JAGPCKX4rtcdEKuxzLBF',
+    receipt: 'AW-18623961259/jQJ6CKj4rtcdEKuxzLBF',
+    address: 'AW-18623961259/2enkCPC2rNcdEKuxzLBF'
+  };
+  function track(step) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: conversions[step] });
+    } catch (e) { /* tracking must never get in the way of the page */ }
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!link) return;
+    if (link.protocol === 'tel:') track('phone');
+    else if (link.hasAttribute('data-receipt')) track('receipt');
+  });
+
   // Mobile menu toggle
   var btn = document.querySelector('.menu-btn');
   var header = document.querySelector('.header');
@@ -152,6 +172,7 @@
         .then(function (res) {
           if (res.ok && res.body.success === true) {
             form.reset();
+            track('form');
             show('Thank you! Your request was sent to The Mail Hub. We\'ll get back to you soon.', 'success');
           } else {
             throw new Error('send failed');
@@ -212,6 +233,7 @@
       var text = '3K Logistics - ' + n + '\n332 Hindry Avenue, Ste B\nInglewood, CA 90301';
       var done = function () {
         copyLabel.textContent = ' Copied!';
+        track('address');
         nameInput.blur();
         clearTimer = setTimeout(clearName, 3000);
       };
