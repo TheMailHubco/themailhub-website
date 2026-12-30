@@ -7,7 +7,8 @@
     form: 'AW-18623961259/6VkKCKL4rtcdEKuxzLBF',
     phone: 'AW-18623961259/JAGPCKX4rtcdEKuxzLBF',
     receipt: 'AW-18623961259/jQJ6CKj4rtcdEKuxzLBF',
-    address: 'AW-18623961259/2enkCPC2rNcdEKuxzLBF'
+    address: 'AW-18623961259/2enkCPC2rNcdEKuxzLBF',
+    directions: 'AW-18623961259/OBnECJzinNgdEKuxzLBF'
   };
   function track(step) {
     try {
@@ -19,6 +20,7 @@
     if (!link) return;
     if (link.protocol === 'tel:') track('phone');
     else if (link.hasAttribute('data-receipt')) track('receipt');
+    else if (link.classList.contains('map-link')) track('directions');
   });
 
   // Mobile menu toggle
