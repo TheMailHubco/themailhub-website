@@ -1,4 +1,4 @@
-// The Mail Hub — small site behaviors (mobile menu, map links, contact form)
+// The MailHub — small site behaviors (mobile menu, map links, contact form)
 
 (function () {
   // Tell Google Ads that a useful step happened, so we can see which ads bring customers.
@@ -82,8 +82,8 @@
   // Google Maps or another maps app on Android (Apple Maps isn't available there).
   var places = {
     // ll is where each shop's Google Maps listing sits, so every app drops the pin in the same spot
-    mangilao: { label: 'The Mail Hub Mangilao', address: '551 Route 10, Apt 101, Mangilao, GU 96913', ll: '13.4390583,144.7968519' },
-    tamuning: { label: 'The Mail Hub Tamuning', address: '285 Farenholt Ave, Ste 303, Tamuning, GU 96913', ll: '13.4987417,144.7763979' }
+    mangilao: { label: 'The MailHub Mangilao', address: '551 Route 10, Apt 101, Mangilao, GU 96913', ll: '13.4390583,144.7968519' },
+    tamuning: { label: 'The MailHub Tamuning', address: '285 Farenholt Ave, Ste 303, Tamuning, GU 96913', ll: '13.4987417,144.7763979' }
   };
   var ua = navigator.userAgent || '';
   var isAndroid = /Android/i.test(ua);
@@ -136,7 +136,7 @@
     });
   }
 
-  // Send the request straight to info@themailhub.co through The Mail Hub's own Google account
+  // Send the request straight to info@themailhub.co through The MailHub's own Google account
   // (Google Apps Script "The Mail Hub website form"), no email app needed
   if (form) {
     var endpoint = 'https://script.google.com/macros/s/AKfycbxoDgfdYK0w0W7cmOIPsfUhi5SOpyaRcJRdYTSjmedyxD9f1pAqDeQuVYJqVzTUZ_wUKg/exec';
@@ -191,7 +191,7 @@
           if (res.ok && res.body.success === true) {
             form.reset();
             track('form');
-            show('Thank you! Your request was sent to The Mail Hub. We\'ll get back to you soon.', 'success');
+            show('Thank you! Your request was sent to The MailHub. We\'ll get back to you soon.', 'success');
           } else {
             throw new Error('send failed');
           }
