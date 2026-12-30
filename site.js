@@ -42,12 +42,16 @@
   // Contact form
   var form = document.getElementById('contact-form');
 
-  // Preselect a service when linked with ?service=... (e.g. from the Ship to Guam page)
+  // Preselect a service when linked with ?service=... (e.g. from the Ship to Guam and photo pages)
   var presets = {
     'ship-to-guam': {
       service: 'Ship to Guam (3K Logistics)',
       location: 'Tamuning',
       placeholder: 'What are you ordering? Include the packed dimensions (L x W x H) and weight for an accurate quote.'
+    },
+    photos: {
+      service: 'Passport / ID photos',
+      placeholder: 'Which passport, visa or ID is the photo for, and how many people?'
     }
   };
   if (form) {
