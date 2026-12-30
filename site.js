@@ -44,8 +44,12 @@
   // Contact form
   var form = document.getElementById('contact-form');
 
-  // Preselect a service when linked with ?service=... (e.g. from the Ship to Guam and photo pages)
+  // Preselect a service when linked with ?service=... (e.g. from the shipping, Ship to Guam, photo and notary pages)
   var presets = {
+    'ship-out': {
+      service: 'Shipping & mailing',
+      placeholder: 'What are you sending, where is it going, and when does it need to get there?'
+    },
     'ship-to-guam': {
       service: 'Ship to Guam (3K Logistics)',
       location: 'Tamuning',
@@ -54,6 +58,14 @@
     photos: {
       service: 'Passport / ID photos',
       placeholder: 'Which passport, visa or ID is the photo for, and how many people?'
+    },
+    notary: {
+      service: 'Notary (in office)',
+      placeholder: 'What do you need notarized, and how many people are signing?'
+    },
+    'mobile-notary': {
+      service: 'Mobile notary',
+      placeholder: 'What do you need notarized, how many people are signing, and which village should we come to?'
     }
   };
   if (form) {
